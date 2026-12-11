@@ -15,11 +15,12 @@ No special requirements; note that this role requires root access, so either run
       become: true
 ```
 
-If `mysql_enabled_on_startup` is `true`, make sure the configured `mysql_port`
-is available before the role starts MySQL or MariaDB. The default port is
-`3306`. Stop or reconfigure any existing MySQL/MariaDB instance or other local
-service using that port first, or set `mysql_port` to an available port before
-startup.
+Make sure the configured `mysql_port` is available before the role starts MySQL
+or MariaDB. The role starts the service even when `mysql_enabled_on_startup` is
+`false`; that variable only controls whether the service is enabled at boot.
+The default port is `3306`. Stop or reconfigure any existing MySQL/MariaDB
+instance or other local service using that port first, or set `mysql_port` to
+an available port.
 
 ## Role Variables
 
